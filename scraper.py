@@ -22,6 +22,8 @@ EMAIL_PATTERN = re.compile(
 CONTACT_KEYWORDS = [
     "контакт", "контакты", "contact", "contacts", "связаться", "адрес",
     "написать", "почта", "email", "e-mail", "info", "реквизиты",
+    "get in touch", "reach us", "support", "customer service", "help",
+    "feedback", "enquiries", "inquiries",
 ]
 
 REQUEST_ERRORS = (
@@ -203,7 +205,10 @@ def process_dataframe(
             clean_emails = sorted(emails)
             emails_by_row.append("; ".join(clean_emails))
             total_emails += len(clean_emails)
-            logger(f"  Found {len(clean_emails)} email(s).")
+            if clean_emails:
+                logger(f"  Found {len(clean_emails)} email(s): {', '.join(clean_emails)}")
+            else:
+                logger("  Found 0 email(s).")
 
             if progress:
                 progress(position, total)

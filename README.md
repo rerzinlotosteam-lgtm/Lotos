@@ -1,6 +1,6 @@
-# Lotos — Website Email Extractor
+# Email Scraper
 
-Lotos is a Streamlit web application that finds publicly displayed email addresses on websites listed in an Excel file.
+Email Scraper is a Streamlit web application that finds publicly displayed email addresses on websites listed in an Excel file.
 
 The application allows users to:
 
@@ -20,6 +20,8 @@ It is intended for researchers, marketers, and other non-technical users who nee
 - **Worksheet and column selection** — works with any worksheet and any URL-column name.
 - **Email extraction** — scans a site's home page and one likely contact page.
 - **Real-time logging** — shows the latest processing messages in the app.
+- **Elapsed-time logging** — every log message shows the time since processing began.
+- **Per-site email list** — logs every email found for each successfully processed website.
 - **Progress indicator** — displays the current website number and completion percentage.
 - **Resilient processing** — invalid, unavailable, or blocked URLs are skipped without stopping the rest of the file.
 - **Downloadable results** — preserves every original column and appends an `Emails` column.
@@ -70,11 +72,11 @@ py --version
 Open PowerShell in the folder where you want to keep the project, then run:
 
 ```powershell
-git clone https://github.com/rerzinlotosteam-lgtm/Lotos.git
-cd Lotos
+git clone https://github.com/rerzinlotosteam-lgtm/Email-Scraper.git
+cd Email-Scraper
 ```
 
-Alternatively, select **Code → Download ZIP** on GitHub, extract the ZIP file, and open PowerShell inside the extracted `Lotos` folder.
+Alternatively, select **Code → Download ZIP** on GitHub, extract the ZIP file, and open PowerShell inside the extracted `Email-Scraper` folder.
 
 ### 3. Create and activate a virtual environment
 
@@ -98,7 +100,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 5. Start Lotos
+### 5. Start Email Scraper
 
 ```powershell
 python -m streamlit run app.py
@@ -116,7 +118,7 @@ To stop the app, return to PowerShell and press `Ctrl + C`.
 
 ## 📖 Usage Instructions
 
-1. Open Lotos in the browser.
+1. Open Email Scraper in the browser.
 2. Upload an `.xlsx` or `.xls` file.
 3. Select the correct worksheet.
 4. Select the column containing website URLs, such as `URL`.

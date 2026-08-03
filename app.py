@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from io import BytesIO
+import time
 
 import pandas as pd
 import streamlit as st
@@ -50,11 +51,14 @@ st.dataframe(dataframe.head(20), use_container_width=True)
 
 if st.button("Start email extraction", type="primary", use_container_width=True):
     logs: list[str] = []
+    started_at = time.perf_counter()
     progress_bar = st.progress(0, text="Preparing extraction...")
     log_window = st.empty()
 
     def write_log(message: str) -> None:
-        logs.append(message)
+        elapsed_seconds = int(time.perf_counter() - started_at)
+        minutes, seconds = divmod(elapsed_seconds, 60)
+        logs.append(f"[{minutes:02d}:{seconds:02d}] {message}")
         log_window.code("\n".join(logs[-100:]), language=None)
 
     def update_progress(current: int, total: int) -> None:
